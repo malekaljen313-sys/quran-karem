@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>بحث المصحف أوفلاين</title>
+<link rel="stylesheet" href="style.css">
+<script src="sql-wasm.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.29.1.min.js"></script>
+</head>
+<body>
+<header><h1>بحث المصحف أوفلاين</h1></header>
+<main>
+<section class="search-panel">
+  <label>بحث نصي (كلمة/جزء/آية مثل 2:255):</label>
+  <input id="textQuery" placeholder="أدخل كلمة أو جزء أو سورة:آية" />
+  <button id="btnSearchText">بحث</button>
+  <div class="or-line">أو</div>
+  <label>بحث رقمي (مثال: 70)</label>
+  <input id="numQuery" placeholder="أدخل رقم (مثلاً 70)" />
+  <select id="numScope">
+    <option value="any">أي مقياس</option>
+    <option value="abjad">Abjad</option>
+    <option value="dots">نقاط</option>
+    <option value="harakat">تشكيل</option>
+    <option value="letters">حروف</option>
+    <option value="words">كلمات</option>
+  </select>
+  <button id="btnSearchNum">بحث بالرقم</button>
+</section>
+
+<section id="results" class="results">
+  <h2>النتائج</h2>
+  <div id="summary"></div>
+  <div id="list"></div>
+</section>
+
+<section id="stats" class="stats">
+  <h2>إحصاءات المصحف</h2>
+  <div id="plot" style="width:100%;height:360px"></div>
+</section>
+
+<section class="mapping">
+  <h3>ملف ربط الجسد (mapping.csv)</h3>
+  <input type="file" id="mappingFile" accept=".csv" />
+  <div id="mappingPreview"></div>
+</section>
+</main>
+<footer>ضع quran.db في نفس المجلد وافتح index.html عبر متصفح يدعم تشغيل ملفات محلية أو تشغيل http server.</footer>
+<script src="app.js"></script>
+</body>
+</html>
